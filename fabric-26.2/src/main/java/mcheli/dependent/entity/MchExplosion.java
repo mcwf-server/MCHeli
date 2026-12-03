@@ -112,7 +112,7 @@ public final class MchExplosion {
                 // Zero the hurt-cooldown so the blast STACKS with a same-tick direct hit (the reference zeroes
                 // hurtResistantTime before every weapon hurt); otherwise invuln frames absorb the smaller of the two.
                 victim.invulnerableTime = 0;
-                victim.hurt(src, MCH_ExplosionMath.explosionDamage(t, radius) * factor);
+                victim.hurtServer(level, src, MCH_ExplosionMath.explosionDamage(t, radius) * factor);
 
                 Vec3 dir = ep.subtract(center);
                 if (dir.lengthSqr() > 1.0e-8) {

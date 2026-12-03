@@ -101,10 +101,9 @@ public final class MchVehicleRecipes {
         return out;
     }
 
-    /** {@code MCH_InfoManagerBase.getMap()} is a raw {@code Map}; take only the aircraft-shaped values from it. */
-    @SuppressWarnings("rawtypes")
+    /** Take only the aircraft-shaped values from {@code MCH_InfoManagerBase.getMap()}. */
     private static void collect(List<MCH_AircraftInfo> out, mcheli.agnostic.info.MCH_InfoManagerBase mgr) {
-        Map map = mgr.getMap();
+        Map<String, ?> map = mgr.getMap();
         if (map == null) {
             return;
         }

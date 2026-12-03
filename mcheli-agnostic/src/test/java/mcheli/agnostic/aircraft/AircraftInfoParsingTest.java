@@ -39,7 +39,7 @@ class AircraftInfoParsingTest {
     static final class TestAircraftManager extends MCH_InfoManagerBase {
         final Map<String, MCH_BaseInfo> map = new LinkedHashMap<>();
         @Override public MCH_BaseInfo newInfo(String name) { return new TestAircraftInfo(name); }
-        @Override public Map getMap() { return map; }
+        @Override public Map<String, MCH_BaseInfo> getMap() { return map; }
     }
 
     static ResourceSource memSource(String dir, String file, String content) {

@@ -592,7 +592,9 @@ public class MchBullet extends Entity {
         DamageSource src = this.damageSources().thrown(this, this.shooter);
         real.invulnerableTime = 0; // reference zeroes the hurt-cooldown so rapid fire + the follow-up blast all land
         factor *= mcheli.dependent.MchDamageConfig.settings().directMultiplier(this.damageWeapon, new NeoEntityRef(real).role());
-        real.hurt(src, this.damage * factor);
+        if (real.level() instanceof ServerLevel sl) {
+            real.hurtServer(sl, src, this.damage * factor);
+        }
     }
 
     /** Full explosion (FAE / in-water / normal variant selection) then despawn. Non-explosive rounds just despawn. */

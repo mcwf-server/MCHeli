@@ -3192,12 +3192,16 @@ public abstract class AbstractMchVehicle extends Entity implements MchControllab
                 double dist = position().distanceTo(new Vec3(this.xo, this.yo, this.zo)); // distance moved this tick
                 dmg = dmg < 90.0F ? (float) (dmg * 0.4F * dist) : dmg * 0.4F;
                 if (dmg > 1.0F && this.random.nextInt(4) == 0) {
-                    hurt(damageSources().inWall(), dmg);
+                    if (level() instanceof ServerLevel sl) {
+                        hurtServer(sl, damageSources().inWall(), dmg);
+                    }
                 }
             }
         }
         if (this.tickCount % 30 == 0 && (info == null || !info.isFloat) && waterAtProbe()) {
-            hurt(damageSources().inWall(), Math.max(1, getMaxHp() / 10));
+            if (level() instanceof ServerLevel sl) {
+                hurtServer(sl, damageSources().inWall(), Math.max(1, getMaxHp() / 10));
+            }
         }
     }
 
@@ -3457,7 +3461,9 @@ public abstract class AbstractMchVehicle extends Entity implements MchControllab
             // HurtResistantTime, which DEFAULTS TO 0.0 (MCH_Config.java:317) — i.e. it clears them, so the per-tick
             // ram always lands. Without this vanilla's 10-tick invulnerability would swallow ~9 of every 10 hits.
             e.invulnerableTime = 0;
-            e.hurt(ds, damage);
+            if (e.level() instanceof ServerLevel sl) {
+                e.hurtServer(sl, ds, damage);
+            }
             if (e instanceof AbstractMchVehicle) {
                 e.setDeltaMovement(e.getDeltaMovement().add(m.x * 0.05, 0.0, m.z * 0.05));
             } else if (e instanceof AbstractArrow) {
@@ -3469,7 +3475,9 @@ public abstract class AbstractMchVehicle extends Entity implements MchControllab
                 // A CAR hurts itself ramming anything substantial; a real tank never does.
                 DamageSource back = e instanceof LivingEntity le
                     ? damageSources().mobAttack(le) : damageSources().generic();
-                hurt(back, damage / 3.0F);
+                if (level() instanceof ServerLevel sl) {
+                    hurtServer(sl, back, damage / 3.0F);
+                }
             }
         }
     }

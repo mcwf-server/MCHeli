@@ -34,7 +34,7 @@ public final class MCH_WeaponInfoManager extends MCH_InfoManagerBase {
     }
 
     @Override
-    public Map getMap() {
+    public Map<String, MCH_BaseInfo> getMap() {
         return this.map;
     }
 }

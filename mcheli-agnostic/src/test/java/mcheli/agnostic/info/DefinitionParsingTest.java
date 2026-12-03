@@ -45,7 +45,7 @@ class DefinitionParsingTest {
     static final class TestManager extends MCH_InfoManagerBase {
         final Map<String, MCH_BaseInfo> map = new LinkedHashMap<>();
         @Override public MCH_BaseInfo newInfo(String name) { return new TestInfo(); }
-        @Override public Map getMap() { return map; }
+        @Override public Map<String, MCH_BaseInfo> getMap() { return map; }
     }
 
     /** In-memory ResourceSource holding one definition file. */

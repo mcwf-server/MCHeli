@@ -119,7 +119,7 @@ public final class DemoHpSelfTest implements MchSelfTest {
         MchHelicopter h = newHeli(level);
         if (h == null) return false;
         int max = h.getMaxHp();
-        h.hurt(ds.generic(), 50.0F);
+        h.hurtServer(level, ds.generic(), 50.0F);
         boolean accumulate = h.getDamageTaken() > 0 && h.getHp() == max - h.getDamageTaken() && h.getHp() < max;
 
         MchHelicopter hf = newHeli(level);
@@ -131,7 +131,7 @@ public final class DemoHpSelfTest implements MchSelfTest {
         MchHelicopter hcd = newHeli(level);
         boolean cooldownGate = false;
         if (hcd != null) {
-            hcd.hurt(ds.lava(), 5.0F);
+            hcd.hurtServer(level, ds.lava(), 5.0F);
             int afterLava = hcd.getDamageTaken();
             boolean blocked = !hcd.hurtServer(level, ds.generic(), 10.0F);
             cooldownGate = blocked && hcd.getDamageTaken() == afterLava && afterLava > 0;
@@ -187,18 +187,18 @@ public final class DemoHpSelfTest implements MchSelfTest {
         }
         // onFire bypasses armor: raw 5 lands (armorMinDamage 12 would otherwise zero it).
         MchTank tf = newTank(level, 0.0, 100.0, 0.0);
-        tf.hurt(ds.onFire(), 5.0F);
+        tf.hurtServer(level, ds.onFire(), 5.0F);
         boolean onFireBypass = tf.getDamageTaken() == 5;
 
         // lava bypasses armor AND multiplies ×2..9: base 1 -> 2..9 lands (armor would zero it).
         MchTank tl = newTank(level, 0.0, 100.0, 0.0);
-        tl.hurt(ds.lava(), 1.0F);
+        tl.hurtServer(level, ds.lava(), 1.0F);
         int lavaDmg = tl.getDamageTaken();
         boolean lavaBypass = lavaDmg >= 2 && lavaDmg <= 9;
 
         // inWall (crash/water) goes THROUGH armor: base 100 -> 83, identical to a generic factor-1 hit.
         MchTank tw = newTank(level, 0.0, 100.0, 0.0);
-        tw.hurt(ds.inWall(), 100.0F);
+        tw.hurtServer(level, ds.inWall(), 100.0F);
         boolean inWallArmored = tw.getDamageTaken() == 83;
 
         m3Ok = onFireBypass && lavaBypass && inWallArmored;
@@ -221,7 +221,7 @@ public final class DemoHpSelfTest implements MchSelfTest {
         }
         boolean rode = this.wreckRider != null && !h.getPassengers().isEmpty();
 
-        h.hurt(ds.generic(), 99999.0F); // one lethal hit -> destruction
+        h.hurtServer(level, ds.generic(), 99999.0F); // one lethal hit -> destruction
         this.wreckDestroyedOk = h.isDestroyed() && h.despawnCount() == 500;
         this.wreckEjectOk = !rode || h.getPassengers().isEmpty(); // riders ejected on destroy
         this.wreckStartY = h.getY();
@@ -283,7 +283,7 @@ public final class DemoHpSelfTest implements MchSelfTest {
         MchTank t = newTank(level, 0.0, 100.0, 0.0);
         if (t == null) return -1;
         t.setLastBBDamageFactor(factor);
-        t.hurt(ds.generic(), base);
+        t.hurtServer(level, ds.generic(), base);
         return t.getDamageTaken();
     }
 

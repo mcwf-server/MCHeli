@@ -14,7 +14,7 @@ import mcheli.agnostic.spi.ResourceSource;
 public abstract class MCH_InfoManagerBase {
     public abstract MCH_BaseInfo newInfo(String name);
 
-    public abstract Map getMap();
+    public abstract Map<String, MCH_BaseInfo> getMap();
 
     /** Load every {@code *.txt} definition under {@code type} (e.g. "helicopters"). */
     public boolean load(ResourceSource res, Logger log, String type) {

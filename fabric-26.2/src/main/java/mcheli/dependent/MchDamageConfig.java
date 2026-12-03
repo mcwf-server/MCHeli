@@ -13,7 +13,6 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
 import mcheli.agnostic.weapon.MCH_DamageSettings;
 import mcheli.agnostic.weapon.MCH_WeaponInfo;
 import mcheli.agnostic.weapon.MCH_WeaponInfoManager;
@@ -75,10 +74,9 @@ public final class MchDamageConfig {
         return problems;
     }
 
-    @SuppressWarnings("unchecked")
     private static List<MCH_WeaponInfo> weapons() {
         List<MCH_WeaponInfo> out = new ArrayList<>();
-        for (Object o : ((Map<String, Object>) MCH_WeaponInfoManager.getInstance().getMap()).values()) {
+        for (Object o : MCH_WeaponInfoManager.getInstance().getMap().values()) {
             if (o instanceof MCH_WeaponInfo wi) {
                 out.add(wi);
             }

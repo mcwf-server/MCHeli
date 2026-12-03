@@ -29,7 +29,7 @@ public final class MCP_PlaneInfoManager extends MCH_InfoManagerBase {
     }
 
     @Override
-    public Map getMap() {
+    public Map<String, MCH_BaseInfo> getMap() {
         return this.map;
     }
 }
