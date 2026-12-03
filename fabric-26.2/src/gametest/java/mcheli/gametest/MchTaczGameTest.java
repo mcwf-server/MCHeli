@@ -147,6 +147,12 @@ public class MchTaczGameTest implements FabricClientGameTest {
             return (long) invoke(op, "getSynDrawCoolDown", new Class<?>[0]) <= 0
                 && (long) invoke(op, "getSynShootCoolDown", new Class<?>[0]) <= 0;
         }, 200);
+        // Fire fully aimed: TaCZ uses its tight AIM spread only at aiming progress 1, and hip-fire spread (large on a
+        // sniper rifle) sometimes carries a round past the hull 8 blocks out.
+        sp.getServer().runOnServer(server -> invoke(operator(server.getPlayerList().getPlayers().get(0)), "aim",
+            new Class<?>[] {boolean.class}, true));
+        sp.getServer().waitFor(server -> (float) invoke(operator(server.getPlayerList().getPlayers().get(0)),
+            "getSynAimingProgress", new Class<?>[0]) >= 1.0F, 200);
         ctx.waitTicks(5);
         int firedBefore = BULLETS_FIRED.get();
         net.minecraft.world.phys.Vec3 eye = sp.getServer().computeOnServer(server -> server.getPlayerList().getPlayers().get(0).getEyePosition());
@@ -165,6 +171,7 @@ public class MchTaczGameTest implements FabricClientGameTest {
             Object result = invoke(operator(p), "shoot", new Class<?>[] {Supplier.class, Supplier.class},
                 (Supplier<Float>) () -> fPitch, (Supplier<Float>) () -> fYaw);
             LOG.info("[GAMETEST-TACZ] {} shot: {}", label, result);
+            invoke(operator(p), "aim", new Class<?>[] {boolean.class}, false);
         });
         ctx.waitTicks(60);
         // Proof the round was fired AND ended on the target (so a 0 means "absorbed", never "missed"/"never fired").
