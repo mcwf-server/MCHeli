@@ -32,22 +32,16 @@ Thumbs.db
 .tools/
 *.log
 
-# NOTE: MC1.7.10_mcheli_1.0.3.zip is intentionally NOT ignored — the 1.7.10
-# reference workspace extracts its assets from it at build time
-# (see reference/mcheli-1.7.10/build.gradle -> extractModResources).
+# ---- Original 1.7.10 mod ----
+# mcheli-1.7.10 extracts its assets from this zip (default location: repo root,
+# override with -PmcheliJar=...). It is not redistributable, so never commit it.
+/MC1.7.10_mcheli_1.0.3.zip
 
-# ---- devenv ----
-.devenv*
-devenv.local.nix
-.direnv/
-
-# Devenv
+# ---- devenv / direnv ----
 .devenv*
 devenv.local.nix
 devenv.local.yaml
-
-# direnv
-.direnv
+.direnv/
 
 # pre-commit
 .pre-commit-config.yaml

@@ -12,7 +12,6 @@ import java.util.Map;
 import java.util.Set;
 import mcheli.agnostic.aircraft.MCH_AircraftInfo;
 import mcheli.agnostic.model.MchModel;
-import mcheli.agnostic.model.ModelGroup;
 import mcheli.agnostic.spi.ModelHandle;
 import mcheli.agnostic.value.Vec3d;
 import mcheli.agnostic.weapon.WeaponAim;

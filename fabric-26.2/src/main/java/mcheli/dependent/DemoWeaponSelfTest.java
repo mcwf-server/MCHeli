@@ -5,7 +5,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.EntitySpawnReason;
 
 import com.mojang.logging.LogUtils;
-import java.util.List;
 import mcheli.agnostic.aircraft.MCH_AircraftInfo;
 import mcheli.agnostic.helicopter.MCH_HeliInfoManager;
 import mcheli.agnostic.weapon.MCH_WeaponBallistics;
@@ -21,7 +20,6 @@ import mcheli.dependent.port.NeoEntityRef;
 import mcheli.dependent.registry.MchRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.phys.AABB;

@@ -13,7 +13,6 @@ import java.util.Set;
 import mcheli.agnostic.aircraft.MCH_AircraftInfo;
 import mcheli.agnostic.helicopter.MCH_HeliInfo;
 import mcheli.agnostic.model.MchModel;
-import mcheli.agnostic.model.ModelGroup;
 import mcheli.agnostic.plane.MCP_PlaneInfo;
 import mcheli.agnostic.spi.ModelHandle;
 import mcheli.agnostic.value.Vec3d;

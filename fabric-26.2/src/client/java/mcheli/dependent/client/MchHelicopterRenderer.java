@@ -11,7 +11,6 @@ import java.util.Set;
 import mcheli.agnostic.helicopter.MCH_HeliInfo;
 import mcheli.agnostic.helicopter.MCH_HeliInfoManager;
 import mcheli.agnostic.model.MchModel;
-import mcheli.agnostic.model.ModelGroup;
 import mcheli.dependent.entity.MchHelicopter;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import org.joml.Quaternionf;

@@ -18,8 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import mcheli.dependent.registry.MchRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.animal.pig.Pig;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
 
 /**

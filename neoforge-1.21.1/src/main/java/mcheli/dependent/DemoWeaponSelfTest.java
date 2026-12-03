@@ -1,7 +1,6 @@
 package mcheli.dependent;
 
 import com.mojang.logging.LogUtils;
-import java.util.List;
 import mcheli.agnostic.aircraft.MCH_AircraftInfo;
 import mcheli.agnostic.helicopter.MCH_HeliInfoManager;
 import mcheli.agnostic.weapon.MCH_WeaponBallistics;

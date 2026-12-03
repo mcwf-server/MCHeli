@@ -1,4 +1,8 @@
-# MCHeli 1.21.1 Port — Architecture
+# MCHeli Port — Architecture
+
+This is the layer design inherited from the NeoForge 1.21.1 port. The Fabric 26.2 port follows it unchanged:
+`fabric-26.2` is a second dependent layer over the same `mcheli-agnostic` module (see `CLAUDE.md` and
+`docs/porting/`).
 
 Two **compiler-enforced** layers:
 
@@ -9,6 +13,8 @@ Two **compiler-enforced** layers:
   import here fails to compile. Unit-testable without spinning up Minecraft.
 - **`neoforge-1.21.1`** — the dependent layer: entities, items, blocks, rendering, networking,
   registration, screens. Depends on `mcheli-agnostic` and implements its SPI against NeoForge 1.21.1.
+- **`fabric-26.2`** — the same dependent layer against Fabric for Minecraft 26.2, kept diffable with
+  `neoforge-1.21.1` (same packages and class names).
 
 Classification of the 1.7.10 reference (473 files): **123 agnostic · 88 coercible · 262 hard-dependent.**
 Coercible logic moves into agnostic behind ports; hard-dependent is rewritten natively.
@@ -48,12 +54,12 @@ Ports: `WorldView` · `EntityRef` (+ `SyncedData`, `Role`) · `Registrar` · `Re
 7. **`MCH_Lib` split correctness is compiler-verified.** Only verified-pure helpers move to agnostic
    `MchMath`/`MchUtil`; the no-MC-classpath module rejects any that secretly touch the platform.
 
-## Build order
-0. Split `MCH_Lib`; stand up the no-MC module. (done: eval + math/util/config islands compile)
-1. Fill self-contained islands (eval, math). — done
+## Build order (historical, all done)
+0. Split `MCH_Lib`; stand up the no-MC module.
+1. Fill self-contained islands (eval, math).
 2. Value types + core SPI interfaces.
 3. Coerce the data/loader layer (`*Info`/`*InfoManager`).
 4. Coerce weapon/ballistics logic (+ `EntityFactory`/`Network`).
 5. Coerce HUD DSL onto `HudRenderer`.
-6. Dependent layer: implement all ports natively against NeoForge 1.21.1.
-+ **Vertical slice** (one weapon end-to-end) validates the ports before scaling.
+6. Dependent layer: implement all ports natively against NeoForge 1.21.1 (and later Fabric 26.2).
++ **Vertical slice** (one weapon end-to-end) validated the ports before scaling.

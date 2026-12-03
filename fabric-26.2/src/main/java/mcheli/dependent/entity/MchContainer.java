@@ -1,8 +1,6 @@
 package mcheli.dependent.entity;
 
 import mcheli.dependent.registry.MchRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.InteractionHand;

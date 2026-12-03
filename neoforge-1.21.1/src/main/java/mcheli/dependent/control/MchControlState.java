@@ -5,20 +5,16 @@ import mcheli.agnostic.sim.ControlInput;
 /**
  * Mutable, server-authoritative holder of one rider's <em>raw</em> control inputs for a single piloted vehicle.
  *
- * <p>This is the clean seam between "rider keys" and the agnostic flight sim. In the finished port a
- * {@code ServerboundControlPacket} handler will overwrite these fields every tick from the decoded control-flag
- * bitset (the equivalent of {@code MCH_PacketPlayerControlBase}: {@code throttleUp/throttleDown/moveLeft/moveRight/
- * useBrake} plus the mouse deltas and the derived mode toggles). The agnostic layer never sees this mutable state
- * directly: each tick the server calls {@link #snapshot(float)} to produce an immutable
- * {@link ControlInput} value object, which is what
+ * <p>This is the clean seam between "rider keys" and the agnostic flight sim. The {@link ServerboundControlPayload}
+ * handler overwrites these fields from the decoded control-flag bitset (the equivalent of
+ * {@code MCH_PacketPlayerControlBase}: {@code throttleUp/throttleDown/moveLeft/moveRight/useBrake} plus the mouse
+ * deltas and the derived mode toggles). The agnostic layer never sees this mutable state directly: each tick the
+ * server calls {@link #snapshot(float)} to produce an immutable {@link ControlInput} value object, which is what
  * {@link mcheli.agnostic.sim.AircraftFlightController#tickServer} consumes.
  *
- * <p><strong>Deferred plumbing.</strong> The CLIENT capture path (keybinds -&gt; mouse helper -&gt; averaged deltas
- * -&gt; flight-sim roll stick -&gt; encode -&gt; {@code ServerboundControlPacket} -&gt; server) is a networking step
- * that is intentionally NOT implemented here (see the package javadoc). Until that packet exists, an orchestrator /
- * self-test can drive a vehicle by mutating this holder directly (e.g. {@code state.throttleUp = true}) and calling
- * {@link #snapshot(float)}. One instance is expected per piloted vehicle (or per controlling seat); it is NOT thread
- * safe and is meant to be touched only from the server tick / packet-handler thread.
+ * <p>Self-tests can also drive a vehicle by mutating this holder directly (e.g. {@code state.throttleUp = true}).
+ * One instance exists per piloted vehicle (or per controlling seat); it is NOT thread safe and is meant to be
+ * touched only from the server tick / packet-handler thread.
  *
  * <p>Field semantics mirror {@link ControlInput}:
  * <ul>

@@ -7,7 +7,6 @@ import mcheli.dependent.entity.MchTank;
 import mcheli.dependent.registry.MchRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageSources;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;

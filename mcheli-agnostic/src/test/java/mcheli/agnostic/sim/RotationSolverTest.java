@@ -3,7 +3,6 @@ package mcheli.agnostic.sim;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
-import mcheli.agnostic.aircraft.MCH_AircraftInfo;
 import mcheli.agnostic.spi.EntityRef;
 import mcheli.agnostic.spi.Role;
 import mcheli.agnostic.spi.SyncedData;

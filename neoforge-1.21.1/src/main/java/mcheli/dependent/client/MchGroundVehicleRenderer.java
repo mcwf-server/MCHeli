@@ -17,8 +17,6 @@ import mcheli.dependent.entity.MchGroundVehicle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 
 /**
  * Renders every ground vehicle ({@code vehicles/*}: the Phalanx CIWS, VADS, 46cm cannon, SAM launchers, …) from its real

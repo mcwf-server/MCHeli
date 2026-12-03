@@ -5,7 +5,6 @@ import mcheli.dependent.client.particle.MuzzleFxParticle;
 import mcheli.dependent.item.VehicleSpawnItem;
 import mcheli.dependent.registry.MchRegistries;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;

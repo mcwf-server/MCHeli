@@ -1,6 +1,5 @@
 package mcheli.dependent.client;
 
-import mcheli.MCHeli;
 import mcheli.agnostic.aircraft.MCH_AircraftInfo;
 import mcheli.agnostic.aircraft.MCH_SeatInfo;
 import mcheli.dependent.entity.AbstractMchVehicle;
