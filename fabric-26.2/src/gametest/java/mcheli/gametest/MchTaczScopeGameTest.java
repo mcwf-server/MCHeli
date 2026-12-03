@@ -46,6 +46,7 @@ public class MchTaczScopeGameTest implements FabricClientGameTest {
             LOG.info("[GAMETEST-SCOPE] real AWP aim: world {} -> {}, gun model {} -> {}", realAim[0], realAim[2],
                 realAim[1], realAim[3]);
             check(realAim[2] < realAim[0] * 0.8F, "aiming the AWP must zoom the world in");
+            scopeScreenshots(ctx, sp, "tacz:ai_awp", "tacz:scope_mk5hd");
 
             float[] foot = fovs(ctx);
             scoped = true;
@@ -91,6 +92,38 @@ public class MchTaczScopeGameTest implements FabricClientGameTest {
             check(near(seat[0], foot[0] / 2), "MCHeli's gunner zoom must still halve the FOV: " + foot[0] + " -> " + seat[0] + " (" + ctx.computeOnClient(MchTaczScopeGameTest::fovState) + ")");
             check(near(both[0], foot[0] / 8), "the gunner zoom and a scope must stack");
             LOG.info("[GAMETEST-SCOPE] PASS");
+        }
+    }
+
+    /** Screenshots of {@code gun} wearing the scope attachment {@code scope}, at the hip and aimed (no checks). */
+    private static void scopeScreenshots(ClientGameTestContext ctx, TestSingleplayerContext sp, String gun, String scope) {
+        sp.getServer().runOnServer(s -> s.getPlayerList().getPlayers().get(0)
+            .setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, scopedGun(s, gun, scope)));
+        ctx.waitTicks(40);
+        String name = scope.substring(scope.indexOf(':') + 1);
+        ctx.takeScreenshot("tacz-" + name + "-01-hip");
+        ctx.getInput().holdKey(aimKey());
+        ctx.waitTicks(40);
+        ctx.takeScreenshot("tacz-" + name + "-02-aimed");
+        ctx.getInput().releaseKey(aimKey());
+        ctx.waitTicks(100);
+        sp.getServer().runOnServer(s -> s.getPlayerList().getPlayers().get(0)
+            .setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY));
+    }
+
+    private static net.minecraft.world.item.ItemStack scopedGun(net.minecraft.server.MinecraftServer server, String gun, String scope) {
+        try {
+            Class<?> builder = Class.forName("com.tacz.guns.api.item.builder.GunItemBuilder");
+            Class<?> type = Class.forName("com.tacz.guns.api.item.attachment.AttachmentType");
+            Object b = builder.getMethod("create").invoke(null);
+            b = builder.getMethod("setId", net.minecraft.resources.Identifier.class).invoke(b, net.minecraft.resources.Identifier.parse(gun));
+            b = builder.getMethod("setAmmoCount", int.class).invoke(b, 1);
+            b = builder.getMethod("putAttachment", type, net.minecraft.resources.Identifier.class)
+                .invoke(b, type.getField("SCOPE").get(null), net.minecraft.resources.Identifier.parse(scope));
+            return (net.minecraft.world.item.ItemStack) builder.getMethod("forceBuild", net.minecraft.core.HolderLookup.Provider.class)
+                .invoke(b, server.registryAccess());
+        } catch (ReflectiveOperationException e) {
+            throw new AssertionError("could not build TaCZ gun " + gun + " with " + scope, e);
         }
     }
 
