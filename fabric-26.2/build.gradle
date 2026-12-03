@@ -4,6 +4,8 @@ plugins {
 
 group = 'mcheli'
 version = '0.1.1'
+// Jar: mcheli-fabric-26.2-<version>.jar
+base.archivesName = 'mcheli-fabric-26.2'
 
 // Minecraft 26.x is unobfuscated: this Loom plugin uses Mojang's official names and does NOT remap
 // (plain implementation/compileOnly + jar — no modImplementation/remapJar). 26.x requires Java 25.
