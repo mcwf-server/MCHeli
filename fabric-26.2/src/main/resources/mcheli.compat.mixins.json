@@ -10,7 +10,8 @@
   ],
   "client": [
     "TaczNtmHudFovMixin",
-    "PalAdjustmentModifierMixin"
+    "PalAdjustmentModifierMixin",
+    "TaczStencilStateMixin"
   ],
   "injectors": {
     "defaultRequire": 0

@@ -102,6 +102,11 @@ public class MchTaczScopeGameTest implements FabricClientGameTest {
         ctx.waitTicks(40);
         String name = scope.substring(scope.indexOf(':') + 1);
         ctx.takeScreenshot("tacz-" + name + "-01-hip");
+        // TaCZ's scope stencil passes must not leave a zero stencil write mask behind: Voxy's next-frame stencil clear
+        // honours it, and the stale stencil leaves holes in its far terrain (TaczStencilStateMixin).
+        int mask = ctx.computeOnClient(mc -> org.lwjgl.opengl.GL11.glGetInteger(org.lwjgl.opengl.GL11.GL_STENCIL_WRITEMASK));
+        LOG.info("[GAMETEST-SCOPE] stencil write mask after a scoped frame: 0x{}", Integer.toHexString(mask));
+        check((mask & 0xFF) == 0xFF, "a scoped frame must not leave the stencil write mask at 0x" + Integer.toHexString(mask));
         ctx.getInput().holdKey(aimKey());
         ctx.waitTicks(40);
         ctx.takeScreenshot("tacz-" + name + "-02-aimed");
