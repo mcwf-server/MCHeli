@@ -37,7 +37,10 @@ in
     gradle.enable = false;
   };
 
-  packages = [ pkgs.git ];
+  packages = [
+    pkgs.git
+    pkgs.xvfb # headless X server for the client gametests (Xvfb :99 &; DISPLAY=:99)
+  ];
 
   env = {
     JDK8 = "${jdk8.home}";
