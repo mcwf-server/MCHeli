@@ -71,7 +71,6 @@ public final class DemoWeaponSelfTest implements MchSelfTest {
 
     // damage-factor + bomblet
     private boolean damageFactorOk;
-    private MchBullet bombletParent;
     private Vec3 bombletOrigin;
     private int bombletExpected;
     @Override
@@ -184,7 +183,7 @@ public final class DemoWeaponSelfTest implements MchSelfTest {
             float factor = MCH_WeaponBallistics.accelerationFactor(mpsm.acceleration,
                 MCH_WeaponBallistics.isBulletOrRocket(mpsm.type));
             String model = mpsm.bulletModelName.isEmpty() ? "rocket" : mpsm.bulletModelName;
-            this.bombletParent = MchBullet.spawnWeapon(this.level, this.bombletOrigin, new Vec3(0.0, 0.0, 1.0),
+            MchBullet.spawnWeapon(this.level, this.bombletOrigin, new Vec3(0.0, 0.0, 1.0),
                 speed, factor, mpsm.gravity, mpsm.power, 600, null, model, 0xFFFFFFFF, mpsm);
         }
 
@@ -270,7 +269,6 @@ public final class DemoWeaponSelfTest implements MchSelfTest {
         this.target = null;
         this.directBullet = null;
         this.firingHeli = null;
-        this.bombletParent = null;
         this.bombletOrigin = null;
     }
 

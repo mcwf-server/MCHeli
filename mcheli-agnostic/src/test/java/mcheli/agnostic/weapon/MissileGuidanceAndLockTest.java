@@ -97,6 +97,7 @@ class MissileGuidanceAndLockTest {
             px += mx; py += my; pz += mz;
             double d = dist(px, py, pz, tx, ty, tz);
             if (d < 3.0) { everClose = true; break; }
+            assertTrue(d < prev, "tick " + i + ": distance " + d + " did not drop below " + prev);
             prev = d;
         }
         assertTrue(everClose, "pursuit guidance should home in on a stationary target");

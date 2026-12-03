@@ -664,8 +664,6 @@ public class MCH_Math {
          fb.put(this.m13);
          fb.put(this.m23);
          fb.put(this.m33);
-         float f = fb.get(0);
-         f = fb.get(1);
          ((Buffer)fb).position(0);
          return fb;
       }

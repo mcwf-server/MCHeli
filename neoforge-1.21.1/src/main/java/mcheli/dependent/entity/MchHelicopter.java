@@ -46,8 +46,9 @@ public class MchHelicopter extends AbstractMchVehicle {
     private MCH_Rotor[] foldRotors;   // lazy per-config blade animators, on BOTH sides; null until the first fold tick
     private byte lastFoldStat = -1;   // edge-detects the synced state so startFold/startUnfold fire exactly once
     private int foldCooldown;         // reference foldBladesCooldown — blocks re-toggling right after a switch
-    private float foldRotorSpin;      // reference rotationRotor: throttle-driven, so it FREEZES when parked and the
-    private float prevFoldRotorSpin;  // fold sweep runs deterministically + identically on client and server
+    // reference rotationRotor: throttle-driven, so it FREEZES when parked and the fold sweep runs deterministically +
+    // identically on client and server
+    private float foldRotorSpin;
 
     public MchHelicopter(EntityType<? extends MchHelicopter> type, Level level) {
         super(type, level);
@@ -259,7 +260,6 @@ public class MchHelicopter extends AbstractMchVehicle {
         ensureFoldRotors();
         // Rotor angle fed to the animator (reference rotationRotor): rises with the sim throttle, freezes at idle. The
         // throttle is synced, so client and server compute the same angle -> the fold sweep completes on the same tick.
-        this.prevFoldRotorSpin = this.foldRotorSpin;
         float rp = 1.0F - getThrottleInput();
         float speed = weaponHostInfo().rotorSpeed;
         this.foldRotorSpin = (this.foldRotorSpin + (1.0F - rp * rp * rp) * speed) % 360.0F;

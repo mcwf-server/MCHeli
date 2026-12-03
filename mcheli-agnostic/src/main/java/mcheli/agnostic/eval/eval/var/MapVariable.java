@@ -57,7 +57,7 @@ public class MapVariable implements Variable {
    @Override
    public Object getObject(Object obj, String field) {
       try {
-         Class c = obj.getClass();
+         Class<?> c = obj.getClass();
          Field f = c.getField(field);
          return f.get(obj);
       } catch (RuntimeException e) {
@@ -70,7 +70,7 @@ public class MapVariable implements Variable {
    @Override
    public void setValue(Object obj, String field, Object val) {
       try {
-         Class c = obj.getClass();
+         Class<?> c = obj.getClass();
          Field f = c.getField(field);
          f.set(obj, val);
       } catch (RuntimeException e) {

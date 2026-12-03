@@ -431,10 +431,6 @@ public abstract class MchModelEntityRenderer<T extends AbstractMchVehicle> exten
     // the projectile drifted apart: this file's local copy was passing the operator's own yaw as `ty`, which
     // collapsed the finite-yaw clamp, while the server fired along the pilot's turret ring.
 
-    private static float clampF(float v, float lo, float hi) {
-        return v < lo ? lo : (v > hi ? hi : v);
-    }
-
     /**
      * Short-path angle interpolation — the 1.21.1 port of {@code MCH_RenderAircraft.calcRot}. Both endpoints are
      * wrapped to [-180,180]; when they straddle the seam, {@code prev} is shifted by ±360 so it takes the short way.

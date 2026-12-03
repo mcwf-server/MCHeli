@@ -37,7 +37,6 @@ public class MchVehicleMenu extends AbstractContainerMenu {
         this.fuel = vehicle != null ? vehicle.fuelInventory() : new SimpleContainer(AbstractMchVehicle.FUEL_SLOTS);
 
         for (int i = 0; i < AbstractMchVehicle.FUEL_SLOTS; i++) {
-            final int slot = i;
             addSlot(new Slot(this.fuel, i, 10, 30 + i * 18) {
                 @Override public boolean mayPlace(ItemStack stack) {
                     return stack.getItem() instanceof MchFuelItem; // only fuel cans

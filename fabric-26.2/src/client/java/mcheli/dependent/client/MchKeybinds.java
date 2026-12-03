@@ -1,7 +1,6 @@
 package mcheli.dependent.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import mcheli.MCHeli;
 import mcheli.dependent.control.ServerboundFoldBladePayload;
 import mcheli.dependent.control.ServerboundGunnerModePayload;
 import mcheli.dependent.control.ServerboundUseFlarePayload;

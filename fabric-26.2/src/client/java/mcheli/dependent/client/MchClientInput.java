@@ -1,6 +1,5 @@
 package mcheli.dependent.client;
 
-import mcheli.MCHeli;
 import mcheli.dependent.control.MchControllable;
 import mcheli.dependent.control.ServerboundControlPayload;
 import mcheli.dependent.control.ServerboundWeaponSwitchPayload;

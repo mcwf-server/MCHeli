@@ -99,7 +99,6 @@ public class MchBullet extends Entity {
     private int piercing;               // live counter (blocks pierced remaining)
     private int delayFuseCounter;       // live countdown; 0 == unarmed (bounces off blocks)
     private int sprinkleTime;           // ticks until a cluster round splits (0 == not a cluster carrier)
-    private boolean isBomblet;          // a sprinkled child (never re-splits)
     private int markerCountdown;        // marker rocket: ticks from plant to the airstrike + despawn (reference countDown)
     private Entity targetEntity;        // guided missile: the locked target (server-side only; resolved live each tick)
     private float guideSpeed;           // guided missile: cruise speed for the guidance blend (reference this.acceleration)
@@ -187,7 +186,6 @@ public class MchBullet extends Entity {
         b.shooter = shooter;
         b.weaponInfo = wi;
         b.damageWeapon = wi;
-        b.isBomblet = isBomblet;
         if (wi != null) {
             b.piercing = wi.piercing;
             if (!isBomblet && wi.bomblet > 0) {

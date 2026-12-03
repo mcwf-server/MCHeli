@@ -1,6 +1,5 @@
 package mcheli.dependent.client;
 
-import mcheli.MCHeli;
 import mcheli.agnostic.sim.ControlInput;
 import mcheli.dependent.control.ServerboundRotationPayload;
 import mcheli.dependent.entity.AbstractMchVehicle;

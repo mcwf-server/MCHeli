@@ -3,7 +3,6 @@ package mcheli.dependent.client;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-import mcheli.MCHeli;
 import mcheli.dependent.entity.AbstractMchVehicle;
 import mcheli.dependent.registry.MchSounds;
 import net.minecraft.client.Minecraft;

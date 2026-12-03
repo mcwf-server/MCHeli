@@ -457,7 +457,6 @@ public class MCH_WeaponInfo extends MCH_BaseInfo {
          } else if (item.equalsIgnoreCase("BulletColorInWater") || item.equalsIgnoreCase("BulletColor") || item.equalsIgnoreCase("SmokeColor")) {
             String[] s = data.split("\\s*,\\s*");
             if (s.length >= 4) {
-               float f = 0.003921569F;
                MCH_Color c = new MCH_Color(
                   0.003921569F * this.toInt(s[0], 0, 255),
                   0.003921569F * this.toInt(s[1], 0, 255),
