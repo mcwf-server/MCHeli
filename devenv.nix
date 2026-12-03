@@ -35,6 +35,12 @@ in
     jdk.package = jdk25;
     # The checked-in ./gradlew wrapper pins Gradle; don't put a second Gradle on PATH.
     gradle.enable = false;
+    # jdtls (Eclipse JDT language server) on PATH, for editors and Claude Code's jdtls-lsp plugin. The plugin runs
+    # plain `jdtls`, so start Claude Code from inside `devenv shell` for it to find this one.
+    lsp = {
+      enable = true;
+      package = pkgs.jdt-language-server;
+    };
   };
 
   packages = [
