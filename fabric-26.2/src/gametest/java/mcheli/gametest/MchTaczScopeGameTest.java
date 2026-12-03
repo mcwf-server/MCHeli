@@ -54,11 +54,12 @@ public class MchTaczScopeGameTest implements FabricClientGameTest {
             scoped = false;
             LOG.info("[GAMETEST-SCOPE] on foot: world {} -> {}, gun model {} -> {}", foot[0], footScoped[0], foot[1], footScoped[1]);
             check(near(footScoped[0], foot[0] / 4), "a TaCZ scope must narrow the world FOV on foot");
-            // With NTM, its cancellable gun-model FOV hook can skip TaCZ's (mixin order); TaczHudFov repairs that.
-            LOG.info("[GAMETEST-SCOPE] gun-model FOV repaired by MCHeli in {} frames (0 = TaCZ's own hook ran)",
-                (Object) ctx.computeOnClient(mc -> (Integer) mcheli.dependent.client.compat.TaczHudFov.repairs()));
-            check(near(footScoped[1], foot[1] / 4), "a TaCZ scope must narrow the gun model FOV on foot");
-            check(realAim[3] < realAim[1] * 0.8F, "aiming the AWP must zoom the gun model in");
+            // With NTM, its cancelling gun-model FOV hook can skip TaCZ's (mixin order). That is NTM vs TaCZ, not MCHeli, and
+            // is fixed in mcwf-patches (TaczNtmHudFovMixin), so only check the gun model without NTM.
+            if (!FabricLoader.getInstance().isModLoaded("hbm")) {
+                check(near(footScoped[1], foot[1] / 4), "a TaCZ scope must narrow the gun model FOV on foot");
+                check(realAim[3] < realAim[1] * 0.8F, "aiming the AWP must zoom the gun model in");
+            }
 
             // MCHeli's own gunner zoom: the Ka-52's pilot in gunner mode, one zoom step (x2).
             AbstractMchVehicle[] v = {null};
@@ -102,11 +103,6 @@ public class MchTaczScopeGameTest implements FabricClientGameTest {
         ctx.waitTicks(40);
         String name = scope.substring(scope.indexOf(':') + 1);
         ctx.takeScreenshot("tacz-" + name + "-01-hip");
-        // TaCZ's scope stencil passes must not leave a zero stencil write mask behind: Voxy's next-frame stencil clear
-        // honours it, and the stale stencil leaves holes in its far terrain (TaczStencilStateMixin).
-        int mask = ctx.computeOnClient(mc -> org.lwjgl.opengl.GL11.glGetInteger(org.lwjgl.opengl.GL11.GL_STENCIL_WRITEMASK));
-        LOG.info("[GAMETEST-SCOPE] stencil write mask after a scoped frame: 0x{}", Integer.toHexString(mask));
-        check((mask & 0xFF) == 0xFF, "a scoped frame must not leave the stencil write mask at 0x" + Integer.toHexString(mask));
         ctx.getInput().holdKey(aimKey());
         ctx.waitTicks(40);
         ctx.takeScreenshot("tacz-" + name + "-02-aimed");

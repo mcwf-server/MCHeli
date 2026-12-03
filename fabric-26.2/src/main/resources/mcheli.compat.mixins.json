@@ -8,11 +8,6 @@
     "TaczEntityUtilMixin",
     "NtmExplosionVNTMixin"
   ],
-  "client": [
-    "TaczNtmHudFovMixin",
-    "PalAdjustmentModifierMixin",
-    "TaczStencilStateMixin"
-  ],
   "injectors": {
     "defaultRequire": 0
   }

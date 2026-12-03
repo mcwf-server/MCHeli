@@ -7,19 +7,13 @@ import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
-/** Applies an optional-mod compat mixin only when that mod is installed ({@code Taczxxx} -> {@code tacz}, {@code Ntm} -> {@code hbm}, {@code Pal} -> PlayerAnimationLib). */
+/** Applies an optional-mod compat mixin only when that mod is installed ({@code Tacz} -> {@code tacz}, {@code Ntm} -> {@code hbm}). */
 public final class CompatMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         String simple = mixinClassName.substring(mixinClassName.lastIndexOf('.') + 1);
-        if (simple.startsWith("TaczNtm")) {
-            return FabricLoader.getInstance().isModLoaded("tacz") && FabricLoader.getInstance().isModLoaded("hbm");
-        }
         if (simple.startsWith("Tacz")) {
             return FabricLoader.getInstance().isModLoaded("tacz");
-        }
-        if (simple.startsWith("Pal")) {
-            return FabricLoader.getInstance().isModLoaded("player_animation_library");
         }
         if (simple.startsWith("Ntm")) {
             return FabricLoader.getInstance().isModLoaded("hbm");
