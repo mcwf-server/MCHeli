@@ -5,6 +5,7 @@ import mcheli.agnostic.eval.eval.ref.Refactor;
 import mcheli.agnostic.eval.eval.repl.ReplaceAdapter;
 
 /** @deprecated */
+@Deprecated
 public class Replace4RefactorName extends ReplaceAdapter {
    protected Refactor ref;
 

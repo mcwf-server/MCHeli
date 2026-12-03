@@ -17,7 +17,8 @@ public class ShareRuleValue extends Rule {
    public AbstractRule topRule;
    public AbstractRule funcArgRule;
    public LexFactory lexFactory;
-   protected List[] opeList = new List[4];
+   @SuppressWarnings("unchecked") // generic array creation
+   protected List<String>[] opeList = new List[4];
    public AbstractExpression paren;
 
    @Override

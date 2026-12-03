@@ -12,7 +12,7 @@ public class MathFunction implements Function {
       }
 
       Method m = Math.class.getMethod(name, types);
-      Object ret = m.invoke(null, args);
+      Object ret = m.invoke(null, (Object[]) args);
       return (Long)ret;
    }
 
@@ -25,7 +25,7 @@ public class MathFunction implements Function {
       }
 
       Method m = Math.class.getMethod(name, types);
-      Object ret = m.invoke(null, args);
+      Object ret = m.invoke(null, (Object[]) args);
       return (Double)ret;
    }
 

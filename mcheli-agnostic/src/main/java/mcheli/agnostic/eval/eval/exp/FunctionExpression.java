@@ -63,7 +63,7 @@ public class FunctionExpression extends Col1Expression {
          obj = this.target.getVariable();
       }
 
-      List args = this.evalArgsLong();
+      List<Object> args = this.evalArgsLong();
 
       try {
          Long[] arr = new Long[args.size()];
@@ -82,7 +82,7 @@ public class FunctionExpression extends Col1Expression {
          obj = this.target.getVariable();
       }
 
-      List args = this.evalArgsDouble();
+      List<Object> args = this.evalArgsDouble();
 
       try {
          Double[] arr = new Double[args.size()];
@@ -101,7 +101,7 @@ public class FunctionExpression extends Col1Expression {
          obj = this.target.getVariable();
       }
 
-      List args = this.evalArgsObject();
+      List<Object> args = this.evalArgsObject();
 
       try {
          Object[] arr = new Object[args.size()];
@@ -113,8 +113,8 @@ public class FunctionExpression extends Col1Expression {
       }
    }
 
-   private List evalArgsLong() {
-      List args = new ArrayList();
+   private List<Object> evalArgsLong() {
+      List<Object> args = new ArrayList<>();
       if (this.exp != null) {
          this.exp.evalArgsLong(args);
       }
@@ -122,8 +122,8 @@ public class FunctionExpression extends Col1Expression {
       return args;
    }
 
-   private List evalArgsDouble() {
-      List args = new ArrayList();
+   private List<Object> evalArgsDouble() {
+      List<Object> args = new ArrayList<>();
       if (this.exp != null) {
          this.exp.evalArgsDouble(args);
       }
@@ -131,8 +131,8 @@ public class FunctionExpression extends Col1Expression {
       return args;
    }
 
-   private List evalArgsObject() {
-      List args = new ArrayList();
+   private List<Object> evalArgsObject() {
+      List<Object> args = new ArrayList<>();
       if (this.exp != null) {
          this.exp.evalArgsObject(args);
       }

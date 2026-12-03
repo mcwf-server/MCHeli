@@ -1,11 +1,11 @@
 package mcheli.agnostic.eval.eval.ref;
 
 public class RefactorVarName extends RefactorAdapter {
-   protected Class targetClass;
+   protected Class<?> targetClass;
    protected String oldName;
    protected String newName;
 
-   public RefactorVarName(Class targetClass, String oldName, String newName) {
+   public RefactorVarName(Class<?> targetClass, String oldName, String newName) {
       this.targetClass = targetClass;
       this.oldName = oldName;
       this.newName = newName;

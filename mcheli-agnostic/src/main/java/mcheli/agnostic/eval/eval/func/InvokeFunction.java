@@ -29,8 +29,8 @@ public class InvokeFunction implements Function {
    }
 
    public static Object callMethod(Object obj, String name, Object[] args) throws Exception {
-      Class c = obj.getClass();
-      Class[] types = new Class[args.length];
+      Class<?> c = obj.getClass();
+      Class<?>[] types = new Class<?>[args.length];
 
       for (int i = 0; i < types.length; i++) {
          types[i] = args[i].getClass();

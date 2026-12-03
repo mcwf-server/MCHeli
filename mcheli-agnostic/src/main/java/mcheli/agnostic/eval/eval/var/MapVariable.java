@@ -6,21 +6,21 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class MapVariable implements Variable {
-   protected Map map;
+   protected Map<Object, Object> map;
 
    public MapVariable() {
-      this(new HashMap());
+      this(new HashMap<>());
    }
 
-   public MapVariable(Map varMap) {
+   public MapVariable(Map<Object, Object> varMap) {
       this.map = varMap;
    }
 
-   public void setMap(Map varMap) {
+   public void setMap(Map<Object, Object> varMap) {
       this.map = varMap;
    }
 
-   public Map getMap() {
+   public Map<Object, Object> getMap() {
       return this.map;
    }
 

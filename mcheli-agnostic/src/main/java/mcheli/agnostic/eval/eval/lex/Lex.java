@@ -6,7 +6,7 @@ import mcheli.agnostic.eval.eval.exp.ShareExpValue;
 import mcheli.agnostic.eval.util.CharUtil;
 
 public class Lex {
-   protected List[] opeList;
+   protected List<String>[] opeList;
    protected String string;
    protected int pos = 0;
    protected int len = 0;
@@ -23,7 +23,7 @@ public class Lex {
    protected String SPC_CHAR = " \t\r\n";
    protected String NUMBER_CHAR = "._";
 
-   protected Lex(String str, List[] lists, AbstractExpression paren, ShareExpValue exp) {
+   protected Lex(String str, List<String>[] lists, AbstractExpression paren, ShareExpValue exp) {
       this.string = str;
       this.opeList = lists;
       this.expShare = exp;
@@ -62,11 +62,11 @@ public class Lex {
    protected String isOperator(int pos) {
       for (int i = this.opeList.length - 1; i >= 0; i--) {
          if (pos + i < this.string.length()) {
-            List list = this.opeList[i];
+            List<String> list = this.opeList[i];
             if (list != null) {
                label37:
                for (int j = 0; j < list.size(); j++) {
-                  String ope = (String)list.get(j);
+                  String ope = list.get(j);
 
                   for (int k = 0; k <= i; k++) {
                      char c = this.string.charAt(pos + k);

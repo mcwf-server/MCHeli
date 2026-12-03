@@ -2,8 +2,6 @@ package mcheli.agnostic.eval.eval.rule;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
-import java.util.List;
 import java.util.Map;
 import mcheli.agnostic.eval.eval.exp.AbstractExpression;
 import mcheli.agnostic.eval.eval.exp.ParenExpression;
@@ -13,7 +11,7 @@ import mcheli.agnostic.eval.eval.lex.Lex;
 public abstract class AbstractRule {
    public AbstractRule nextRule;
    protected ShareRuleValue share;
-   private final Map opes = new HashMap();
+   private final Map<String, AbstractExpression> opes = new HashMap<>();
    public int prio;
 
    public AbstractRule(ShareRuleValue share) {
@@ -37,21 +35,14 @@ public abstract class AbstractRule {
    }
 
    public final String[] getOperators() {
-      List list = new ArrayList();
-      Iterator i = this.opes.keySet().iterator();
-
-      while (i.hasNext()) {
-         list.add(i.next());
-      }
-
-      return (String[])list.toArray(new String[list.size()]);
+      return this.opes.keySet().toArray(new String[0]);
    }
 
    public final void addLexOperator(String ope) {
       if (ope != null) {
          int n = ope.length() - 1;
          if (this.share.opeList[n] == null) {
-            this.share.opeList[n] = new ArrayList();
+            this.share.opeList[n] = new ArrayList<>();
          }
 
          this.share.opeList[n].add(ope);

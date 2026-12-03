@@ -17,19 +17,19 @@ public class FuncArgExpression extends Col2OpeExpression {
    }
 
    @Override
-   protected void evalArgsLong(List args) {
+   protected void evalArgsLong(List<Object> args) {
       this.expl.evalArgsLong(args);
       this.expr.evalArgsLong(args);
    }
 
    @Override
-   protected void evalArgsDouble(List args) {
+   protected void evalArgsDouble(List<Object> args) {
       this.expl.evalArgsDouble(args);
       this.expr.evalArgsDouble(args);
    }
 
    @Override
-   protected void evalArgsObject(List args) {
+   protected void evalArgsObject(List<Object> args) {
       this.expl.evalArgsObject(args);
       this.expr.evalArgsObject(args);
    }
